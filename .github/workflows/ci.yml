@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install runtime, validation and GUI test dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            python3-gi gir1.2-gtk-4.0 gir1.2-adw-1 xvfb \
+            desktop-file-utils shared-mime-info appstream
+
+      - name: Compile check
+        run: python3 -m compileall -q src tests
+
+      - name: Import check (pyflakes)
+        run: |
+          python3 -m pip install --quiet pyflakes
+          python3 -m pyflakes src tests
+
+      - name: Unit tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Validate desktop, AppStream and XML metadata
+        run: |
+          desktop-file-validate data/io.github.eabkju.PakForge.desktop
+          appstreamcli validate --no-net data/io.github.eabkju.PakForge.metainfo.xml
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          for path in ("data/mime/pakforge.xml", "data/io.github.eabkju.PakForge.policy"):
+              ET.parse(path)
+          print("XML metadata OK")
+          PY
+
+      - name: GUI smoke test (Xvfb)
+        run: |
+          GTK_A11Y=none GSK_RENDERER=cairo xvfb-run -a -s "-screen 0 1280x900x24" \
+            python3 tests/gui_smoke.py
+
+  package:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Debian package
+        run: |
+          ./packaging/build-deb.sh
+          dpkg-deb --info dist/pakforge_*_all.deb
+          dpkg-deb --contents dist/pakforge_*_all.deb
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pakforge-deb
+          path: dist/pakforge_*_all.deb
