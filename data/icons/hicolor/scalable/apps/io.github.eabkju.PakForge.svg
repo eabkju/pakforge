@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6a5cff"/>
+      <stop offset="1" stop-color="#1aa9d6"/>
+    </linearGradient>
+    <linearGradient id="front" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#dfe6ff"/>
+    </linearGradient>
+  </defs>
+  <!-- rounded app tile -->
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#bg)"/>
+  <!-- package box -->
+  <path d="M64 26 L102 44 L102 90 L64 108 L26 90 L26 44 Z" fill="#b9c8ff"/>
+  <path d="M26 44 L64 62 L64 108 L26 90 Z" fill="url(#front)"/>
+  <path d="M102 44 L64 62 L64 108 L102 90 Z" fill="#a9bcff"/>
+  <path d="M64 26 L102 44 L64 62 L26 44 Z" fill="#ffffff"/>
+  <!-- tape across the lid -->
+  <path d="M45 35 L83 53 L74 57.5 L36 39.5 Z" fill="#6a5cff" opacity="0.85"/>
+  <!-- download arrow on the front face -->
+  <path d="M45 66 L45 85" stroke="#3a2fd6" stroke-width="6" stroke-linecap="round"/>
+  <path d="M36 77 L45 87 L54 77" fill="none" stroke="#3a2fd6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

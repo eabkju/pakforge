@@ -1,0 +1,3 @@
+#!/bin/sh
+# Installed launcher for PakForge (/usr/bin/pakforge); the package lives in /usr/lib/pakforge.
+PYTHONPATH="/usr/lib/pakforge${PYTHONPATH:+:$PYTHONPATH}" exec python3 -B -m pakforge "$@"

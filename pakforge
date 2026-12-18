@@ -1,0 +1,9 @@
+#!/bin/sh
+# PakForge launcher (development copy uses ../src relative to this script).
+# Installed versions use /usr/bin/pakforge instead.
+set -eu
+SELF_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+if [ -d "$SELF_DIR/src/pakforge" ]; then
+    PYTHONPATH="$SELF_DIR/src${PYTHONPATH:+:$PYTHONPATH}" exec python3 -m pakforge "$@"
+fi
+PYTHONPATH="/usr/lib/pakforge${PYTHONPATH:+:$PYTHONPATH}" exec python3 -m pakforge "$@"

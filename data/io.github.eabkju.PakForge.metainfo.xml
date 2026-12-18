@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.eabkju.PakForge</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <name>PakForge</name>
+  <summary>Install .deb, AppImage, tar.gz and other Linux packages</summary>
+  <developer id="io.github.eabkju">
+    <name>eabkju</name>
+  </developer>
+  <description>
+    <p>
+      PakForge is a desktop installer for Debian and other Linux systems. Open or
+      drop a package file and PakForge installs it, then registers the application
+      in your desktop's application list so it can be launched like any other app.
+    </p>
+    <p>Supported package formats include:</p>
+    <ul>
+      <li>Debian packages (.deb) installed with apt</li>
+      <li>AppImage applications, extracted so they run without FUSE</li>
+      <li>Tar archives (.tar.gz, .tar.xz, .tar.bz2, .tar.zst, .tar) and .zip, .7z, .rar</li>
+      <li>Snap packages (.snap) and Flatpak bundles, references and repositories</li>
+      <li>RPM packages (.rpm) via alien</li>
+      <li>Executable installers (.run, .bin) and shell installer scripts (.sh)</li>
+    </ul>
+    <p>
+      Installed applications appear in the application menu with an icon and
+      launcher, and PakForge keeps track of what it installed so you can uninstall
+      it again from the Installed page or the command line.
+    </p>
+  </description>
+  <launchable type="desktop-id">io.github.eabkju.PakForge.desktop</launchable>
+  <url type="homepage">https://github.com/eabkju/pakforge</url>
+  <url type="bugtracker">https://github.com/eabkju/pakforge/issues</url>
+  <url type="vcs-browser">https://github.com/eabkju/pakforge</url>
+  <provides>
+    <binary>pakforge</binary>
+  </provides>
+  <categories>
+    <category>System</category>
+  </categories>
+  <keywords>
+    <keyword>install</keyword>
+    <keyword>package</keyword>
+    <keyword>deb</keyword>
+    <keyword>appimage</keyword>
+    <keyword>tar</keyword>
+    <keyword>flatpak</keyword>
+    <keyword>snap</keyword>
+  </keywords>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="1.0.0" date="2026-12-18">
+      <description>
+        <p>First release: graphical installer, headless CLI and uninstall support.</p>
+      </description>
+    </release>
+  </releases>
+</component>

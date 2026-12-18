@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=PakForge
+GenericName=Package Installer
+Comment=Install .deb, AppImage, tar.gz and other Linux packages
+Exec=pakforge %F
+Icon=io.github.eabkju.PakForge
+Terminal=false
+Categories=System;PackageManager;
+Keywords=install;package;deb;rpm;appimage;tar;zip;snap;flatpak;run;sh;software;
+StartupNotify=true
+StartupWMClass=io.github.eabkju.PakForge
+MimeType=application/vnd.debian.binary-package;application/x-deb;application/x-rpm;application/x-pakforge-appimage;application/vnd.appimage;application/x-iso9660-appimage;application/vnd.snap;application/vnd.flatpak;application/vnd.flatpak.ref;application/vnd.flatpak.repo;application/x-pakforge-archive;application/x-pakforge-installer;application/x-compressed-tar;application/x-xz-compressed-tar;application/x-bzip2-compressed-tar;application/x-zstd-compressed-tar;application/x-tar;application/zip;application/x-7z-compressed;application/vnd.rar;application/x-shellscript;text/x-shellscript;application/gzip;application/x-xz;application/x-bzip2;application/zstd;

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/x-pakforge-appimage">
+    <comment>AppImage application</comment>
+    <sub-class-of type="application/x-executable"/>
+    <glob pattern="*.AppImage" weight="80"/>
+    <glob pattern="*.appimage" weight="80"/>
+  </mime-type>
+  <mime-type type="application/x-pakforge-archive">
+    <comment>Software archive</comment>
+    <sub-class-of type="application/x-tar"/>
+    <glob pattern="*.tar.gz" weight="80"/>
+    <glob pattern="*.tgz" weight="80"/>
+    <glob pattern="*.tar.xz" weight="80"/>
+    <glob pattern="*.txz" weight="80"/>
+    <glob pattern="*.tar.bz2" weight="80"/>
+    <glob pattern="*.tbz2" weight="80"/>
+    <glob pattern="*.tar.zst" weight="80"/>
+    <glob pattern="*.tzst" weight="80"/>
+    <glob pattern="*.tar.lz" weight="80"/>
+    <glob pattern="*.tar.lzma" weight="80"/>
+    <glob pattern="*.tar" weight="60"/>
+  </mime-type>
+  <mime-type type="application/x-pakforge-installer">
+    <comment>Executable Linux installer</comment>
+    <sub-class-of type="application/x-executable"/>
+    <glob pattern="*.run" weight="80"/>
+    <glob pattern="*.bin" weight="60"/>
+  </mime-type>
+</mime-info>
